@@ -1,28 +1,38 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 
 export default function HeroSection() {
   return (
-    <section className="relative bg-gradient-to-b from-green-50 to-white py-24 px-4 text-center">
-      <div className="container mx-auto max-w-3xl">
-        <span className="inline-block bg-green-100 text-green-700 text-sm font-medium px-3 py-1 rounded-full mb-4">
-          Trà Việt Nam Thượng Hạng
-        </span>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-          Thưởng thức tinh hoa trà <br />
-          <span className="text-green-700">Phúc Trí Trà</span>
-        </h1>
-        <p className="text-lg text-gray-600 mb-8 max-w-xl mx-auto">
-          Những búp trà tươi ngon được tuyển chọn kỹ lưỡng từ vùng trà nổi tiếng,
-          mang đến hương vị thuần khiết và tinh tế trong từng chén trà.
-        </p>
-        <div className="flex gap-4 justify-center flex-wrap">
-          <Button asChild size="lg" className="bg-green-700 hover:bg-green-800">
-            <Link href="/#lien-he">Liên hệ mua hàng</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="border-green-700 text-green-700 hover:bg-green-50">
-            <Link href="/#san-pham">Xem sản phẩm</Link>
-          </Button>
+    <section className="relative h-[70vh] sm:h-[90vh] min-h-[500px] overflow-hidden">
+      {/* Background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/images/gift-box-field.jpg')",
+          backgroundPosition: 'center 30%',
+        }}
+      />
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-6 h-full flex items-center">
+        <div className="max-w-xl">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-3 uppercase tracking-wide">
+            Đánh Thức<br />Tinh Hoa Trà Việt
+          </h1>
+          <p className="text-[#d4b483] text-lg md:text-xl font-light italic mb-4">
+            Sương giữ hương, xuân vừa thức
+          </p>
+          <p className="text-white/80 text-sm mb-8 max-w-sm leading-relaxed">
+            Từ vùng chè Tân Cương – nâng niu từng búp trà,
+            gìn giữ vị nguyên bản.
+          </p>
+          <Link
+            href="/#san-pham"
+            className="inline-flex items-center gap-2 backdrop-blur-md bg-white/10 border border-white/30 text-white hover:bg-white/20 hover:border-white/50 px-7 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg"
+          >
+            Khám Phá Sản Phẩm →
+          </Link>
         </div>
       </div>
     </section>

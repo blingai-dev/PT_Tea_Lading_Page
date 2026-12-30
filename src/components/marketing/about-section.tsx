@@ -1,26 +1,59 @@
+import Link from 'next/link'
+
+const features = ['Sạch', 'Nguyên Chất', 'Chuẩn Vị']
+
 export default function AboutSection() {
   return (
-    <section className="py-20 px-4 bg-white">
-      <div className="container mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div className="bg-green-100 rounded-2xl h-72 flex items-center justify-center text-green-300 text-6xl">
-          🍵
-        </div>
-        <div>
-          <span className="text-green-600 text-sm font-semibold uppercase tracking-wide">Về chúng tôi</span>
-          <h2 className="text-3xl font-bold text-gray-900 mt-2 mb-4">
-            Hành trình từ vườn trà đến tay bạn
-          </h2>
-          <p className="text-gray-600 mb-4">
-            Phúc Trí Trà được thành lập với sứ mệnh mang những giá trị văn hóa trà
-            Việt Nam đến gần hơn với người tiêu dùng. Chúng tôi trực tiếp hợp tác
-            với các vùng trà nổi tiếng để đảm bảo chất lượng tốt nhất.
-          </p>
-          <p className="text-gray-600">
-            Mỗi sản phẩm của Phúc Trí Trà đều trải qua quy trình kiểm định nghiêm ngặt,
-            không phẩm màu, không chất bảo quản – thuần khiết tự nhiên.
-          </p>
+    <>
+      {/* Features bar */}
+      <div className="hidden sm:block bg-[#1a3c20]">
+        <div className="container mx-auto px-6 py-5 flex items-center">
+          {features.flatMap((label, i) => [
+            i > 0 ? <div key={`sep-${i}`} className="hidden sm:block flex-1 h-px bg-[#c9a84c]/60" /> : null,
+            <span key={label} className="flex-1 text-center text-[#c9a84c] font-bold tracking-widest uppercase text-sm py-1">
+              {label}
+            </span>,
+          ]).filter(Boolean)}
         </div>
       </div>
-    </section>
+
+      {/* Divider ornament — centered below green bar, on cream background */}
+      <div className="hidden sm:flex bg-[#faf7f2] justify-center pt-3 pb-1">
+        <img src="/images/divider-ornament.png" alt="" aria-hidden className="h-12 w-auto" />
+      </div>
+
+      {/* Story section - two columns */}
+      <section id="cau-chuyen" className="bg-[#faf7f2] py-20 px-6">
+        <div className="container mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden rounded-lg shadow-sm">
+          {/* Left - image */}
+          <div className="relative h-72 lg:h-auto overflow-hidden">
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{
+                backgroundImage: "url('/images/model-gift-box.jpg')",
+                backgroundPosition: 'center center',
+              }}
+            />
+          </div>
+          {/* Right - text */}
+          <div className="bg-[#1a3c20] p-10 lg:p-14 flex flex-col justify-center">
+            <h2 className="text-white font-black text-2xl lg:text-3xl uppercase tracking-wide mb-4 leading-snug">
+              Tinh hoa từ<br />vùng chè Tân Cương
+            </h2>
+            <p className="text-[#b8c9b0] text-sm leading-relaxed mb-6">
+              Với quy trình chọn lọc nghiêm ngặt, Phúc Trìu mang đến những sản phẩm
+              trà thượng hạng, đậm đà bản sắc Việt. Từng búp trà được thu hái thủ công
+              đúng thời điểm, bảo toàn trọn vẹn hương vị tự nhiên.
+            </p>
+            <Link
+              href="/gioi-thieu"
+              className="inline-flex items-center gap-2 border border-[#c9a84c] text-[#c9a84c] hover:bg-[#c9a84c] hover:text-[#1a3c20] px-6 py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 w-fit"
+            >
+              Tìm Hiểu Thêm →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

@@ -1,23 +1,38 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import NavLinks from './nav-links'
+import MobileMenu from './mobile-menu'
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="font-bold text-lg text-green-800">
-          Phúc Trí Trà
-        </Link>
-        <nav className="hidden md:flex items-center gap-6 text-sm">
-          <Link href="/" className="hover:text-green-700 transition-colors">Trang chủ</Link>
-          <Link href="/#san-pham" className="hover:text-green-700 transition-colors">Sản phẩm</Link>
-          <Link href="/tin-tuc" className="hover:text-green-700 transition-colors">Tin tức</Link>
-          <Link href="/#lien-he" className="hover:text-green-700 transition-colors">Liên hệ</Link>
-        </nav>
-        <Button asChild size="sm" className="bg-green-700 hover:bg-green-800">
-          <Link href="/#lien-he">Mua ngay</Link>
-        </Button>
+    <>
+      {/* Announcement bar */}
+      <div className="bg-[#1a3c20] text-[#d4b483] text-xs text-center py-2 px-4 tracking-wide">
+        🌿 Tinh hoa trà Việt • Sạch – Nguyên Chất – Chuẩn Vị
       </div>
-    </header>
+
+      {/* Main header */}
+      <header className="sticky top-0 z-50 bg-[#faf7f2] border-b border-[#e8e0d0]">
+        <div className="relative container mx-auto px-6 h-16 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5">
+            <img src="/images/logo.png" alt="Phúc Trìu" className="h-10 w-10 object-contain flex-shrink-0" />
+            <div className="flex flex-col leading-none">
+              <span className="text-[#1a3c20] text-lg font-black tracking-wider uppercase">
+                Phúc Trìu
+              </span>
+              <span className="hidden sm:block text-[9px] text-[#8a7355] font-semibold tracking-widest uppercase mt-0.5">
+                Trà Thái Nguyên
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop nav */}
+          <NavLinks />
+
+          {/* Mobile hamburger */}
+          <MobileMenu />
+        </div>
+      </header>
+    </>
   )
 }

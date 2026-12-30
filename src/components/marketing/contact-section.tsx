@@ -1,52 +1,60 @@
-import { Button } from '@/components/ui/button'
-import { Phone, MessageCircle, Facebook } from 'lucide-react'
+import { Phone, MessageCircle, Globe } from 'lucide-react'
 
-const PHONE = '0987654321'
-const ZALO_URL = 'https://zalo.me/0987654321'
+const PHONE = '0965684128'
+const ZALO_URL = 'https://zalo.me/0965684128'
 const FACEBOOK_URL = 'https://facebook.com/phuctriutea'
 
 export default function ContactSection() {
   return (
-    <section id="lien-he" className="py-20 px-4 bg-green-800 text-white">
-      <div className="container mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-bold mb-4">Liên hệ mua hàng</h2>
-        <p className="text-green-200 mb-10">
+    <section id="lien-he" className="relative bg-[#1a3c20] py-20 px-6 overflow-hidden">
+      {/* Corner ornaments */}
+      <img src="/images/corner-ornament.png" alt="" aria-hidden className="absolute top-0 left-0 w-16 md:w-20 opacity-70" style={{ transform: 'scaleY(-1)' }} />
+      <img src="/images/corner-ornament.png" alt="" aria-hidden className="absolute top-0 right-0 w-16 md:w-20 opacity-70" style={{ transform: 'scale(-1,-1)' }} />
+      <img src="/images/corner-ornament.png" alt="" aria-hidden className="absolute bottom-0 left-0 w-16 md:w-20 opacity-70" />
+      <img src="/images/corner-ornament.png" alt="" aria-hidden className="absolute bottom-0 right-0 w-16 md:w-20 opacity-70" style={{ transform: 'scaleX(-1)' }} />
+
+      <div className="relative z-10 container mx-auto max-w-2xl text-center">
+        <div className="flex items-center justify-center gap-4 mb-4">
+          <div className="h-px w-12 bg-[#c9a84c]" />
+          <span className="text-[#c9a84c] text-xs font-bold tracking-widest uppercase">Liên Hệ</span>
+          <div className="h-px w-12 bg-[#c9a84c]" />
+        </div>
+        <h2 className="text-white font-black text-2xl lg:text-3xl uppercase tracking-wide mb-4">
+          Đặt Hàng & Tư Vấn
+        </h2>
+        <p className="text-[#b8c9b0] text-sm mb-10 max-w-sm mx-auto leading-relaxed">
           Chúng tôi luôn sẵn sàng tư vấn và hỗ trợ bạn chọn loại trà phù hợp nhất.
           Liên hệ ngay để nhận ưu đãi hôm nay!
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button
-            asChild
-            size="lg"
-            className="bg-white text-green-800 hover:bg-green-50 gap-2"
+          <a
+            href={`tel:${PHONE}`}
+            className="inline-flex items-center justify-center gap-2 border border-[#c9a84c] text-[#c9a84c] hover:bg-[#c9a84c] hover:text-[#1a3c20] px-7 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-300"
           >
-            <a href={`tel:${PHONE}`}>
-              <Phone className="h-5 w-5" />
-              Gọi ngay: {PHONE.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}
-            </a>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            className="bg-blue-500 hover:bg-blue-600 gap-2"
+            <Phone className="h-4 w-4" />
+            {PHONE.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}
+          </a>
+          <a
+            href={ZALO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:border-[#c9a84c] hover:text-[#c9a84c] px-7 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-300"
           >
-            <a href={ZALO_URL} target="_blank" rel="noreferrer">
-              <MessageCircle className="h-5 w-5" />
-              Nhắn Zalo
-            </a>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            className="bg-blue-700 hover:bg-blue-800 gap-2"
+            <MessageCircle className="h-4 w-4" />
+            Nhắn Zalo
+          </a>
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:border-[#c9a84c] hover:text-[#c9a84c] px-7 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-300"
           >
-            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">
-              <Facebook className="h-5 w-5" />
-              Facebook
-            </a>
-          </Button>
+            <Globe className="h-4 w-4" />
+            Facebook
+          </a>
         </div>
       </div>
     </section>
   )
 }
+
