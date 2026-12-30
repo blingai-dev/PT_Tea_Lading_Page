@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/server'
 import PostCard from './post-card'
 
@@ -22,9 +21,9 @@ export default async function NewsSection() {
             <span className="text-green-600 text-sm font-semibold uppercase tracking-wide">Blog</span>
             <h2 className="text-3xl font-bold text-gray-900 mt-2">Tin tức & Kiến thức trà</h2>
           </div>
-          <Button asChild variant="outline" className="hidden sm:flex border-green-700 text-green-700 hover:bg-green-50">
-            <Link href="/tin-tuc">Xem tất cả</Link>
-          </Button>
+          <Link href="/tin-tuc" className="hidden sm:inline-flex border border-[#1a3c20] text-[#1a3c20] hover:bg-[#1a3c20] hover:text-white px-5 py-2 text-sm font-semibold tracking-wide transition-all duration-300">
+            Xem tất cả
+          </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {posts.map((post) => (
@@ -32,9 +31,9 @@ export default async function NewsSection() {
           ))}
         </div>
         <div className="text-center mt-8 sm:hidden">
-          <Button asChild variant="outline" className="border-green-700 text-green-700">
-            <Link href="/tin-tuc">Xem tất cả bài viết</Link>
-          </Button>
+          <Link href="/tin-tuc" className="inline-flex border border-[#1a3c20] text-[#1a3c20] hover:bg-[#1a3c20] hover:text-white px-5 py-2 text-sm font-semibold tracking-wide transition-all duration-300">
+            Xem tất cả bài viết
+          </Link>
         </div>
       </div>
     </section>

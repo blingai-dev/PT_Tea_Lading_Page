@@ -11,18 +11,22 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: {
-    default: "Phúc Trí Trà – Trà Việt Thượng Hạng",
-    template: "%s | Phúc Trí Trà",
+    default: "Phúc Trìu Trà – Trà Việt Thượng Hạng",
+    template: "%s | Phúc Trìu Trà",
   },
   description:
-    "Phúc Trí Trà – Thương hiệu trà Việt Nam thượng hạng. Khám phá các dòng trà tuyển chọn từ những vùng trà nổi tiếng.",
-  keywords: ["trà việt nam", "trà thượng hạng", "phúc trí trà", "trà sạch"],
+    "Phúc Trìu Trà – Thương hiệu trà Việt Nam thượng hạng. Khám phá các dòng trà tuyển chọn từ vùng chè Tân Cương, Thái Nguyên.",
+  keywords: ["trà việt nam", "trà thượng hạng", "phúc trìu trà", "trà sạch", "trà tân cương", "trà thái nguyên"],
   metadataBase: new URL("https://phuctriutea.com.vn"),
+  icons: {
+    icon: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "vi_VN",
     url: "https://phuctriutea.com.vn",
-    siteName: "Phúc Trí Trà",
+    siteName: "Phúc Trìu Trà",
   },
   robots: { index: true, follow: true },
 };
