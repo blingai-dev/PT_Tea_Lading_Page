@@ -1,6 +1,8 @@
 import PostsClient from './posts-client'
 import { createClient } from '@/lib/supabase/server'
 
+export const dynamic = 'force-dynamic'
+
 export default async function PostsPage() {
   const supabase = await createClient()
   const { data: posts, count } = await supabase

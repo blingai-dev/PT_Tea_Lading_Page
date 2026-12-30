@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
+
+export const dynamic = 'force-dynamic'
 import Header from '@/components/shared/header'
 import Footer from '@/components/shared/footer'
 import PostCard from '@/components/marketing/post-card'
