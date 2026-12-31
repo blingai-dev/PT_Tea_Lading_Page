@@ -26,7 +26,7 @@ export default function AboutSection() {
       <section id="cau-chuyen" className="bg-[#faf7f2] py-20 px-6">
         <div className="container mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden rounded-lg shadow-sm">
           {/* Left - image */}
-          <div className="relative h-72 md:h-96 lg:h-auto lg:min-h-[480px] overflow-hidden">
+          <div className="relative h-72 md:h-96 lg:h-auto lg:min-h-[600px] overflow-hidden">
             <div
               className="absolute inset-0 bg-cover bg-center"
               style={{
